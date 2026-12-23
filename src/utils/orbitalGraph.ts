@@ -22,75 +22,75 @@ export const ORBITAL_PRESETS: Array<{
   id: OrbitalFilterPreset;
   label: string;
 }> = [
-  { id: 'all', label: 'All 8 Services' },
-  { id: 'demand', label: 'Demand & Content' },
-  { id: 'trust', label: 'Trust & Search' },
-  { id: 'conversion', label: 'Conversion & Tracking' },
+  { id: 'all', label: 'All 8 Systems' },
+  { id: 'demand', label: 'Hooks & Content' },
+  { id: 'trust', label: 'Trust, Search & API' },
+  { id: 'conversion', label: 'Funnels & Scaling' },
 ];
 
 export const ORBITAL_SERVICE_NODES: OrbitalServiceNode[] = [
   {
     id: 'strategy-planning',
     index: '01',
-    title: 'Content Strategy & Monthly Planning',
-    shortLabel: 'Strategy',
-    classification: 'Growth Foundation',
+    title: 'Scroll Stopping Strategy & Hook Architecture',
+    shortLabel: 'Hooks & Plan',
+    classification: 'Strategic Direction',
     presetGroup: 'demand',
     problemSolved:
-      'Eliminates ad hoc posting that blends haircuts, deals, and promotions without a clear luxury unisex narrative.',
+      'Eliminates filler posting and mobile phone randomness lacking attention grabbing openings or clear marketing objectives.',
     execution:
-      'Monthly editorial calendar balancing Men Grooming, Women Hair & Styling, Luxury Facials, and Brand Experience across DHA Phase 8 peak demand.',
+      'Monthly content calendar engineering strong 3 second hooks, pattern interruptions, relatable memes, trending formats, and purposeful CTAs.',
     commercialOutcome:
-      'Aligns every creative piece with higher margin service categories rather than discounting.',
+      'Every Reel and static asset works toward awareness, human trust, or landing page conversion.',
     connectedTo: ['static-art', 'reels-production', 'smo-management'],
     chordHz: [261.63, 329.63, 392.0, 493.88],
   },
   {
     id: 'static-art',
     index: '02',
-    title: '12 Monthly Static & Editorial Art Posts',
-    shortLabel: 'Static Posts',
-    classification: 'Visual Identity & Education',
+    title: '8 Monthly Editorial Static & Art Posts',
+    shortLabel: '8 Static Posts',
+    classification: 'Brand Clarity & Education',
     presetGroup: 'demand',
     problemSolved:
-      'Replaces inconsistent feed templates with authoritative editorial carousels, FAQs, and service showcases.',
+      'Replaces discount cluttered frames with concise editorial communication across unisex services.',
     execution:
-      'Twelve custom art directed posts every month featuring men grooming, women styling, signature facials, team spotlights, and package education.',
+      'Eight intentionally crafted posts monthly covering stylist spotlights, haircare education, Facial rituals, client quotes, FAQs, and curated packages.',
     commercialOutcome:
-      'Builds instant brand credibility when prospective DHA clients inspect @cutandcopk before visiting.',
+      'Reinforces visual credibility and answers client doubts before they enquire.',
     connectedTo: ['strategy-planning', 'smo-management', 'website-experience'],
     chordHz: [293.66, 349.23, 440.0, 523.25],
   },
   {
     id: 'reels-production',
     index: '03',
-    title: '12 Monthly Professional Reels & Shoot',
-    shortLabel: 'Reels & Studio',
-    classification: 'High Reach Video Engine',
+    title: '12 Studio Reels & Human Interaction Production',
+    shortLabel: '12 Studio Reels',
+    classification: 'Video & Human Trust',
     presetGroup: 'demand',
     problemSolved:
-      'Solves low local discovery by putting real chair transformations, barber craft, and facial calm into local feeds.',
+      'Replaces flat phone clips with directed studio lighting, stylists on camera, genuine client reactions, and relatable humor.',
     execution:
-      'On location photography and video production inside JAS Tower producing twelve crisp Reels with hooks, branded covers, and transformation storytelling.',
+      'On location JAS Tower production producing 12 monthly Reels featuring 3 second hooks, seamless transitions, before and afters, memes, and staff banter.',
     commercialOutcome:
-      'Expands non follower reach across DHA Phase 8 and Clifton while proving real technical mastery.',
+      'Builds recognizable personalities like top market benchmarks and validates organic winners in Months 1 and 2.',
     connectedTo: ['strategy-planning', 'performance-ads', 'smo-management'],
     chordHz: [329.63, 392.0, 493.88, 587.33],
   },
   {
     id: 'smo-management',
     index: '04',
-    title: 'Social Media Optimization & Community',
-    shortLabel: 'SMO & Bio',
-    classification: 'Profile Conversion',
+    title: 'WhatsApp Business API & SMO Automation',
+    shortLabel: 'WhatsApp API',
+    classification: 'Enquiry & Retention Engine',
     presetGroup: 'trust',
     problemSolved:
-      'Stops profile visitors from bouncing due to unclear bio positioning, unstructured highlights, and weak booking CTAs.',
+      'Eliminates slow manual Instagram DM handling, missed enquiries, and forgotten client follow ups.',
     execution:
-      'Refined bio structure, seven organized Highlights, branded Reel covers, location tagging, and daily comment and DM response workflows.',
+      'Approved WhatsApp Business API welcome messages, service info replies, booking confirmations, reminders, post visit follow ups, and opt in retention flows.',
     commercialOutcome:
-      'Turns casual Instagram profile views into direct WhatsApp enquiries and appointment requests.',
-    connectedTo: ['static-art', 'reels-production', 'seo-geo'],
+      'Turns incoming social and landing page clicks into confirmed appointments faster with lower front desk strain.',
+    connectedTo: ['static-art', 'reels-production', 'website-experience'],
     chordHz: [349.23, 440.0, 523.25, 659.25],
   },
   {
@@ -98,62 +98,62 @@ export const ORBITAL_SERVICE_NODES: OrbitalServiceNode[] = [
     index: '05',
     title: 'Local SEO & Generative AI Search (GEO)',
     shortLabel: 'SEO & GEO',
-    classification: 'Search & AI Discovery',
+    classification: 'Karachi Search Capture',
     presetGroup: 'trust',
     problemSolved:
-      'Captures high intent local residents searching Google Maps and AI assistants for salons near Al Murtaza Commercial.',
+      'Stops local searchers in DHA Phase 8 from discovering competitors first when looking for unisex grooming or Facials.',
     execution:
-      'Google Business Profile optimization, LocalBusiness schema, DHA Phase 8 service pages, genuine review velocity, and structured FAQ architecture.',
+      'Targets Best Unisex Salon in Karachi, Men Haircut, Women Hair Salon DHA, and Facial in Karachi across Google Business Profile and JSON LD schema.',
     commercialOutcome:
-      'Positions CUT & CO. to capture active searches for unisex haircuts, women styling, and luxury facials.',
+      'Captures high intent local Maps and AI search queries continuously without ongoing ad click cost.',
     connectedTo: ['smo-management', 'website-experience', 'analytics-reporting'],
     chordHz: [392.0, 493.88, 587.33, 739.99],
   },
   {
     id: 'website-experience',
     index: '06',
-    title: 'Bespoke Salon Website & Ongoing Care',
-    shortLabel: 'Website & Care',
-    classification: 'Owned Conversion Hub',
+    title: 'Official Website & 5 Service Landing Pages',
+    shortLabel: 'Web & Funnels',
+    classification: 'Acquisition Infrastructure',
     presetGroup: 'conversion',
     problemSolved:
-      'Gives CUT & CO. a central owned digital flagship beyond rented social feeds where rivals already operate websites.',
+      'Builds CUT & CO. very first owned website, dedicated landing pages, and structured booking funnel from the ground up.',
     execution:
-      'Responsive eight page website with service menu, gallery, Google Maps pin, click to call, direct WhatsApp booking, and ongoing technical maintenance.',
+      'Dedicated pages for Men Grooming, Women Hair Services, Facial Services, Hair Treatments, and Packages with integrated WhatsApp API booking links.',
     commercialOutcome:
-      'Converts search and social traffic into clear appointment enquiries with zero broken links or downtime.',
+      'Gives organic Reels and Months 3 to 6 Meta Ads a high converting destination built to close bookings.',
     connectedTo: ['seo-geo', 'performance-ads', 'analytics-reporting'],
     chordHz: [246.94, 329.63, 392.0, 493.88],
   },
   {
     id: 'performance-ads',
     index: '07',
-    title: 'Meta Performance Marketing (Months 3 to 6)',
-    shortLabel: 'Meta Ads',
-    classification: 'Targeted Paid Acquisition',
+    title: 'Meta Ad Scaling After Organic Proof (M3 to M6)',
+    shortLabel: 'Paid Scaling',
+    classification: 'Growth Acceleration',
     presetGroup: 'conversion',
     problemSolved:
-      'Overcomes slow organic growth once creative winners are validated by placing targeted offers in front of nearby DHA audiences.',
+      'Avoids burning ad spend prematurely on unproven creatives or leaky destinations.',
     execution:
-      'Segmented Instagram and Facebook campaigns for men grooming, women beauty, skincare facials, WhatsApp bookings, and warm audience retargeting.',
+      'Months 3 to 6 Meta campaigns amplify proven Months 1 and 2 hooks across DHA targeting, landing page funnels, WhatsApp API ads, and retargeting.',
     commercialOutcome:
-      'Drives measurable appointment enquiries within a practical travel radius of JAS Tower.',
+      'Scales predictable customer acquisition through disciplined ongoing testing and media optimization.',
     connectedTo: ['reels-production', 'website-experience', 'analytics-reporting'],
     chordHz: [220.0, 277.18, 329.63, 440.0],
   },
   {
     id: 'analytics-reporting',
     index: '08',
-    title: 'Analytics & Monthly Attribution Reporting',
+    title: 'Attribution Analytics & Retention Loop',
     shortLabel: 'Analytics',
     classification: 'Commercial Accountability',
     presetGroup: 'conversion',
     problemSolved:
-      'Ends guesswork around whether content and ad spend actually translate into WhatsApp messages and booked salon visits.',
+      'Ends guesswork around whether Reels, memes, SEO, and ads actually translate into studio visits.',
     execution:
-      'Monthly tracking across reach, watch time, saves, website visits, Google Business Profile taps, WhatsApp enquiries, and cost per enquiry.',
+      'Monthly tracking connecting hook retention, landing page traffic, WhatsApp API enquiries, confirmed bookings, and cost per acquisition.',
     commercialOutcome:
-      'Focuses creative and media spend strictly on the formats and services producing real client demand.',
+      'Focuses budget and studio shoots strictly on formats delivering real recurring salon revenue.',
     connectedTo: ['seo-geo', 'website-experience', 'performance-ads'],
     chordHz: [261.63, 311.13, 392.0, 466.16],
   },

@@ -12,6 +12,7 @@ import {
   CREATIVE_CAMPAIGNS,
   META_AD_CAMPAIGNS,
   PERFORMANCE_FUNNEL,
+  PERSONAL_BRANDING_DATA,
   REEL_IDEAS,
   STATIC_POST_IDEAS,
 } from '../data/proposalData';
@@ -216,8 +217,8 @@ export function buildProposalPdfDocument(
   trackAndDrawText('PROPOSAL CONTENTS  ·  CLICK ANY CHAPTER TO JUMP', margin, y);
   y += 7;
 
-  // Placeholder page numbers mapped to actual generated pages below
-  const chapterPageMap = [2, 3, 4, 5, 6, 7, 8, 9];
+  // Page numbers mapped to actual generated pages below (11-page document)
+  const chapterPageMap = [2, 3, 4, 5, 6, 8, 10, 11];
   CHAPTERS.forEach((ch, idx) => {
     doc.setFillColor(240, 237, 229);
     doc.rect(margin, y - 4.2, contentWidth, 7.2, 'F');
@@ -352,65 +353,114 @@ export function buildProposalPdfDocument(
 
   CHAPTER_02_DATA.leaks.forEach((item) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.2);
     doc.setTextColor(17, 17, 17);
     trackAndDrawText(`· ${item.title}`, margin, y);
-    y += 4.3;
+    y += 4.1;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.8);
+    doc.setFontSize(8.4);
     doc.setTextColor(39, 39, 42);
-    y = drawWrapped(item.detail, margin + 4, y, contentWidth - 4, 4.4);
-    y += 2;
+    y = drawWrapped(item.detail, margin + 4, y, contentWidth - 4, 4.1);
+    y += 1.6;
+  });
+
+  y += 3;
+  doc.setFillColor(240, 237, 229);
+  doc.rect(margin, y, contentWidth, 46, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8.4);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('NEW CORE PILLAR · HUMAN INTERACTION & BRAND TRUST', margin + 4, y + 6);
+  let hy = y + 12;
+  CHAPTER_02_DATA.humanInteractionPillars.forEach((pillar) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(17, 17, 17);
+    trackAndDrawText(`· ${pillar.title}:`, margin + 4, hy);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.2);
+    doc.setTextColor(39, 39, 42);
+    hy = drawWrapped(pillar.detail, margin + 42, hy, contentWidth - 46, 3.9);
+    hy += 1.8;
   });
 
   // =========================================================================
-  // PAGE 4: CHAPTER 03 · COMPETITIVE LANDSCAPE (5 VERIFIED RIVALS)
+  // PAGE 4: CHAPTER 03 · COMPETITIVE LANDSCAPE & SAJID'S SALON BENCHMARK
   // =========================================================================
   doc.addPage();
-  drawPageChrome('Chapter 03 · Karachi Competitive Landscape');
+  drawPageChrome('Chapter 03 · Competitive Landscape & Benchmark');
 
-  y = 32;
+  y = 30;
   doc.setFont('courier', 'bold');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(0, 70, 67);
   trackAndDrawText(CHAPTER_03_DATA.eyebrow.toUpperCase(), margin, y);
-  y += 7;
+  y += 6.2;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(15.5);
   doc.setTextColor(17, 17, 17);
-  y = drawWrapped(CHAPTER_03_DATA.title, margin, y, contentWidth, 6.8);
-  y += 3;
+  y = drawWrapped(CHAPTER_03_DATA.title, margin, y, contentWidth, 6.2);
+  y += 2;
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.4);
   doc.setTextColor(39, 39, 42);
-  y = drawWrapped(CHAPTER_03_DATA.subtitle, margin, y, contentWidth, 4.6);
-  y += 6;
+  y = drawWrapped(CHAPTER_03_DATA.subtitle, margin, y, contentWidth, 4.1);
+  y += 3.5;
+
+  // Sajid's Salon Benchmark Callout Box
+  doc.setFillColor(0, 70, 67);
+  doc.rect(margin, y, contentWidth, 34, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(215, 230, 228);
+  trackAndDrawText(CHAPTER_03_DATA.sajidsBenchmark.eyebrow.toUpperCase(), margin + 4, y + 5.5);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.2);
+  doc.setTextColor(250, 248, 244);
+  const afterBenchHead = drawWrapped(
+    CHAPTER_03_DATA.sajidsBenchmark.headline,
+    margin + 4,
+    y + 10.5,
+    contentWidth - 8,
+    4.1,
+  );
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(226, 236, 234);
+  drawWrapped(
+    CHAPTER_03_DATA.sajidsBenchmark.opportunity,
+    margin + 4,
+    afterBenchHead + 1.2,
+    contentWidth - 8,
+    3.9,
+  );
+  y += 38;
 
   CHAPTER_03_DATA.competitors.forEach((rival, idx) => {
     doc.setFillColor(idx % 2 === 0 ? 240 : 255, idx % 2 === 0 ? 237 : 255, idx % 2 === 0 ? 229 : 255);
-    doc.rect(margin, y - 3, contentWidth, 34, 'F');
+    doc.rect(margin, y - 2.5, contentWidth, 29.5, 'F');
     doc.setDrawColor(0, 70, 67);
     doc.setLineWidth(0.2);
-    doc.rect(margin, y - 3, contentWidth, 34, 'S');
+    doc.rect(margin, y - 2.5, contentWidth, 29.5, 'S');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(9.2);
     doc.setTextColor(0, 70, 67);
-    trackAndDrawText(`0${idx + 1}. ${rival.name}`, margin + 3, y + 2);
+    trackAndDrawText(`0${idx + 1}. ${rival.name}`, margin + 3, y + 1.8);
 
     doc.setFont('courier', 'normal');
-    doc.setFontSize(7.8);
+    doc.setFontSize(7.4);
     doc.setTextColor(61, 90, 88);
-    trackAndDrawText(rival.area, margin + 3, y + 7);
+    trackAndDrawText(rival.area, margin + 3, y + 6.2);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8);
     doc.setTextColor(17, 17, 17);
-    const afterPos = drawWrapped(`Positioning: ${rival.positioning}`, margin + 3, y + 12.5, contentWidth - 6, 4.2);
-    drawWrapped(`CUT & CO. Counter Strategy: ${rival.counterStrategy}`, margin + 3, afterPos + 1, contentWidth - 6, 4.2);
-    y += 37;
+    const afterPos = drawWrapped(`Positioning: ${rival.positioning}`, margin + 3, y + 10.8, contentWidth - 6, 3.8);
+    drawWrapped(`Counter Strategy: ${rival.counterStrategy}`, margin + 3, afterPos + 0.8, contentWidth - 6, 3.8);
+    y += 31.8;
   });
 
   // =========================================================================
@@ -419,187 +469,357 @@ export function buildProposalPdfDocument(
   doc.addPage();
   drawPageChrome('Chapter 04 · Core Growth Architecture');
 
-  y = 32;
+  y = 30;
   doc.setFont('courier', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(0, 70, 67);
   trackAndDrawText('CHAPTER 04 · CORE GROWTH ARCHITECTURE', margin, y);
-  y += 7;
+  y += 6.5;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(16.5);
   doc.setTextColor(17, 17, 17);
-  y = drawWrapped('Eight Integrated Growth Stations Built Around CUT & CO.', margin, y, contentWidth, 6.8);
-  y += 6;
+  y = drawWrapped('Eight Integrated Growth Stations Built Around CUT & CO.', margin, y, contentWidth, 6.4);
+  y += 4;
 
   ORBITAL_SERVICE_NODES.forEach((node) => {
     doc.setFont('courier', 'bold');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.2);
     doc.setTextColor(0, 70, 67);
     trackAndDrawText(`STATION ${node.index} · ${node.classification.toUpperCase()}`, margin, y);
-    y += 4.5;
+    y += 4.2;
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(9.6);
     doc.setTextColor(17, 17, 17);
     trackAndDrawText(node.title, margin, y);
-    y += 4.5;
+    y += 4.2;
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.2);
     doc.setTextColor(39, 39, 42);
-    y = drawWrapped(`Execution: ${node.execution}`, margin, y, contentWidth, 4.2);
-    y = drawWrapped(`Outcome: ${node.commercialOutcome}`, margin, y + 0.8, contentWidth, 4.2);
-    y += 4.5;
+    y = drawWrapped(`Execution: ${node.execution}`, margin, y, contentWidth, 3.9);
+    y = drawWrapped(`Outcome: ${node.commercialOutcome}`, margin, y + 0.6, contentWidth, 3.9);
+    y += 3.2;
   });
 
   // =========================================================================
-  // PAGE 6: CHAPTER 05 · SEARCH, GEO & WEBSITE CONVERSION
+  // PAGE 6: CHAPTER 05 PART A · WEBSITE, 5 LANDING PAGES & SEO KEYWORDS
   // =========================================================================
   doc.addPage();
-  drawPageChrome('Chapter 05 · Search, GEO & Website Conversion');
+  drawPageChrome('Chapter 05 · Website, Landing Pages & SEO');
 
-  y = 32;
+  y = 30;
   doc.setFont('courier', 'bold');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(0, 70, 67);
   trackAndDrawText(CHAPTER_05_DATA.eyebrow.toUpperCase(), margin, y);
-  y += 7;
+  y += 6.5;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(16);
   doc.setTextColor(17, 17, 17);
-  y = drawWrapped(CHAPTER_05_DATA.title, margin, y, contentWidth, 6.8);
-  y += 5;
+  y = drawWrapped(CHAPTER_05_DATA.title, margin, y, contentWidth, 6.2);
+  y += 4;
 
   CHAPTER_05_DATA.pillars.forEach((pillar) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
+    doc.setFontSize(9.8);
     doc.setTextColor(0, 70, 67);
     trackAndDrawText(`${pillar.index}. ${pillar.title}`, margin, y);
-    y += 5;
+    y += 4.4;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
+    doc.setFontSize(8.4);
     doc.setTextColor(17, 17, 17);
-    y = drawWrapped(pillar.description, margin, y, contentWidth, 4.6);
-    y += 2;
+    y = drawWrapped(pillar.description, margin, y, contentWidth, 4.1);
+    y += 1.5;
     pillar.highlights.forEach((hl) => {
-      trackAndDrawText(`· ${hl}`, margin + 4, y);
-      y += 4.5;
+      y = drawWrapped(`· ${hl}`, margin + 4, y, contentWidth - 4, 4.0);
     });
-    y += 5;
+    y += 3;
   });
 
-  doc.setFillColor(240, 237, 229);
-  doc.rect(margin, y, contentWidth, 34, 'F');
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.4);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('TARGET KARACHI SEARCH INTENTS & WEBSITE ARCHITECTURE', margin + 4, y + 7);
+  trackAndDrawText('FIVE DEDICATED SERVICE LANDING PAGES', margin, y);
+  y += 4.8;
+  CHAPTER_05_DATA.landingPageCategories.forEach((cat, idx) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(17, 17, 17);
+    trackAndDrawText(`0${idx + 1}. ${cat.name}:`, margin, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(39, 39, 42);
+    y = drawWrapped(cat.role, margin + 46, y, contentWidth - 46, 3.9);
+    y += 1.4;
+  });
+
+  y += 2;
+  doc.setFillColor(240, 237, 229);
+  doc.rect(margin, y, contentWidth, 26, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8.2);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('TARGET KARACHI SEO KEYWORDS & WEBSITE BLUEPRINT', margin + 4, y + 6);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.6);
+  doc.setFontSize(8.2);
   doc.setTextColor(17, 17, 17);
   const yAfterKw = drawWrapped(
-    `Local Queries: ${CHAPTER_05_DATA.seoKeywords.join(' · ')}`,
+    `SEO Queries: ${CHAPTER_05_DATA.seoKeywords.join(' · ')}`,
     margin + 4,
-    y + 13,
+    y + 11.5,
     contentWidth - 8,
-    4.4,
+    4.0,
   );
   drawWrapped(
-    `Eight Website Pages: ${CHAPTER_05_DATA.websitePages.join(' · ')}`,
+    `Website Pages: ${CHAPTER_05_DATA.websitePages.join(' · ')}`,
     margin + 4,
-    yAfterKw + 2,
+    yAfterKw + 1.5,
     contentWidth - 8,
-    4.4,
+    4.0,
   );
 
   // =========================================================================
-  // PAGE 7: CHAPTER 06 · CONTENT STUDIO, CAMPAIGNS & PERFORMANCE FUNNEL
+  // PAGE 7: CHAPTER 05 PART B · CONVERSION JOURNEY & WHATSAPP BUSINESS API
   // =========================================================================
   doc.addPage();
-  drawPageChrome('Chapter 06 · Content Studio, Campaigns & Paid Growth');
+  drawPageChrome('Chapter 05 · Conversion Funnel & WhatsApp API');
 
   y = 32;
   doc.setFont('courier', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('CHAPTER 06 · CONTENT STUDIO, CAMPAIGNS & META ADS ARCHITECTURE', margin, y);
+  trackAndDrawText('CHAPTER 05 PART B · DIGITAL FUNNEL & WHATSAPP BUSINESS API', margin, y);
   y += 7;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(16.5);
   doc.setTextColor(17, 17, 17);
-  y = drawWrapped('24 Monthly Deliverables: 12 Static Posts + 12 Studio Reels', margin, y, contentWidth, 6.8);
-  y += 4;
+  y = drawWrapped('Six Stage Conversion Funnel & Automated WhatsApp Booking Flows', margin, y, contentWidth, 6.4);
+  y += 5;
+
+  CHAPTER_05_DATA.conversionJourneySteps.forEach((step) => {
+    doc.setFillColor(240, 237, 229);
+    doc.rect(margin, y - 3, contentWidth, 13.5, 'F');
+    doc.setFont('courier', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(0, 70, 67);
+    trackAndDrawText(`STEP ${step.step}`, margin + 3, y + 1.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.2);
+    doc.setTextColor(17, 17, 17);
+    trackAndDrawText(step.label, margin + 22, y + 1.5);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.3);
+    doc.setTextColor(39, 39, 42);
+    drawWrapped(step.detail, margin + 22, y + 6.5, contentWidth - 25, 3.9);
+    y += 15.5;
+  });
+
+  y += 5;
+  doc.setFillColor(0, 70, 67);
+  doc.rect(margin, y, contentWidth, 88, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8.8);
+  doc.setTextColor(215, 230, 228);
+  trackAndDrawText('WHATSAPP BUSINESS API CAPABILITIES & COMPLIANCE', margin + 5, y + 7);
+  let wy = y + 14;
+  CHAPTER_05_DATA.whatsappApiCapabilities.forEach((cap) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(250, 248, 244);
+    trackAndDrawText(`· ${cap}`, margin + 5, wy);
+    wy += 5.3;
+  });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(215, 230, 228);
+  drawWrapped(
+    'Operates strictly via approved WhatsApp Business API respecting customer consent and Meta policies. No bulk spam promises; third party API and messaging charges stay separate.',
+    margin + 5,
+    wy + 3,
+    contentWidth - 10,
+    4.0,
+  );
+
+  // =========================================================================
+  // PAGE 8: CHAPTER 06 · 20 MONTHLY DELIVERABLES (12 REELS + 8 STATIC POSTS)
+  // =========================================================================
+  doc.addPage();
+  drawPageChrome('Chapter 06 · Scroll Stopping Studio & Paid Growth');
+
+  y = 30;
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8.8);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('CHAPTER 06 · SCROLL STOPPING STUDIO, CONTENT & META ADS', margin, y);
+  y += 6.5;
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(16.5);
+  doc.setTextColor(17, 17, 17);
+  y = drawWrapped('20 Monthly Deliverables: 12 Professionally Produced Reels + 8 Static / Art Posts', margin, y, contentWidth, 6.2);
+  y += 3;
 
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.3);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('TWELVE STATIC POST CONCEPTS & TWELVE STUDIO REELS', margin, y);
-  y += 5;
+  trackAndDrawText('EIGHT STATIC ART POSTS & TWELVE SCROLL STOPPING REELS', margin, y);
+  y += 4.5;
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.4);
+  doc.setFontSize(8.1);
   doc.setTextColor(17, 17, 17);
   const staticSummary = STATIC_POST_IDEAS.map((s) => `${s.number}. ${s.title}`).join('   ·   ');
-  y = drawWrapped(`Static Grid: ${staticSummary}`, margin, y, contentWidth, 4.3);
-  y += 3;
+  y = drawWrapped(`8 Static Posts: ${staticSummary}`, margin, y, contentWidth, 4.0);
+  y += 2.5;
   const reelsSummary = REEL_IDEAS.map((r) => `${r.number}. ${r.title}`).join('   ·   ');
-  y = drawWrapped(`Studio Reels: ${reelsSummary}`, margin, y, contentWidth, 4.3);
-  y += 6;
+  y = drawWrapped(`12 Studio Reels: ${reelsSummary}`, margin, y, contentWidth, 4.0);
+  y += 5;
 
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.3);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('SEVEN RECURRING BRAND CAMPAIGNS', margin, y);
-  y += 5;
+  trackAndDrawText('SEVEN RECURRING CONTENT SERIES (HOOKS, MEMES, TRENDS & HUMAN TRUST)', margin, y);
+  y += 4.5;
 
   CREATIVE_CAMPAIGNS.forEach((camp) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.8);
+    doc.setFontSize(8.5);
     doc.setTextColor(17, 17, 17);
     trackAndDrawText(`· ${camp.title}`, margin, y);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(39, 39, 42);
-    y = drawWrapped(`  ${camp.focus}`, margin + 4, y + 4, contentWidth - 4, 4.1);
-    y += 1.5;
+    y = drawWrapped(`  ${camp.focus}`, margin + 4, y + 3.8, contentWidth - 4, 3.9);
+    y += 1.2;
   });
 
-  y += 3;
+  y += 2.5;
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.3);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('FOUR STAGE CONVERSION FUNNEL & SEGMENTED META ADS (MONTHS 3 TO 6)', margin, y);
-  y += 5;
+  trackAndDrawText('ORGANIC PROOF FIRST FUNNEL & SEGMENTED META ADS (M3 TO M6)', margin, y);
+  y += 4.5;
   PERFORMANCE_FUNNEL.forEach((stage) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.6);
+    doc.setFontSize(8.4);
     doc.setTextColor(17, 17, 17);
     trackAndDrawText(`${stage.stage} · ${stage.title}`, margin, y);
-    y += 4;
+    y += 3.8;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.3);
+    doc.setFontSize(8.0);
     doc.setTextColor(39, 39, 42);
-    y = drawWrapped(stage.detail, margin + 4, y, contentWidth - 4, 4.0);
-    y += 1.5;
+    y = drawWrapped(stage.detail, margin + 4, y, contentWidth - 4, 3.8);
+    y += 1.2;
   });
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.2);
+  doc.setFontSize(8.0);
   drawWrapped(
     `Meta Campaign Tracks: ${META_AD_CAMPAIGNS.map((m) => `${m.index} ${m.name}`).join(' · ')}`,
     margin,
-    y + 2,
+    y + 1.5,
     contentWidth,
-    4.1,
+    3.9,
   );
 
   // =========================================================================
-  // PAGE 8: CHAPTER 07 · SIX MONTH ROADMAP & ACCOUNTABILITY
+  // PAGE 9: PERSONAL BRANDING, FOUNDER CREDIBILITY & HUMAN CONNECTION
   // =========================================================================
   doc.addPage();
-  drawPageChrome('Chapter 07 · Six Month Roadmap & Accountability');
+  drawPageChrome('Chapter 06 Part B · Personal Branding & Human Trust');
+
+  y = 26;
+  doc.setFillColor(0, 70, 67);
+  doc.rect(margin, y, contentWidth, 30, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(215, 230, 228);
+  trackAndDrawText(PERSONAL_BRANDING_DATA.eyebrow.toUpperCase(), margin + 4, y + 5.5);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(15);
+  doc.setTextColor(250, 248, 244);
+  trackAndDrawText(PERSONAL_BRANDING_DATA.headline, margin + 4, y + 12.5);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.7);
+  doc.setTextColor(226, 236, 234);
+  drawWrapped(PERSONAL_BRANDING_DATA.subheadline, margin + 4, y + 17.5, contentWidth - 8, 3.6);
+  y += 34;
+
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('BUSINESS ACCOUNT VS PERSONAL BRAND & WHY IT MATTERS', margin, y);
+  y += 4.2;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.8);
+  doc.setTextColor(17, 17, 17);
+  y = drawWrapped(`· Business Account: ${PERSONAL_BRANDING_DATA.businessVsPersonal.businessAccount}`, margin, y, contentWidth, 3.6);
+  y = drawWrapped(`· Personal Brand: ${PERSONAL_BRANDING_DATA.businessVsPersonal.personalBrand}`, margin, y + 0.6, contentWidth, 3.6);
+  y = drawWrapped(`· Benefits: ${PERSONAL_BRANDING_DATA.whyItMatters.join(' · ')}`, margin, y + 0.8, contentWidth, 3.6);
+  y += 3.2;
+
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('VERIFIED FOUNDER CREDIBILITY & ACHIEVEMENT STORYTELLING', margin, y);
+  y += 4.2;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.7);
+  doc.setTextColor(17, 17, 17);
+  y = drawWrapped(PERSONAL_BRANDING_DATA.verifiedAchievements.pillars.join('  ·  '), margin, y, contentWidth, 3.6);
+  doc.setTextColor(61, 90, 88);
+  y = drawWrapped(PERSONAL_BRANDING_DATA.verifiedAchievements.rule, margin, y + 0.8, contentWidth, 3.5);
+  y += 3.2;
+
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('SEVEN RECURRING FOUNDER & HUMAN CONTENT SERIES', margin, y);
+  y += 4.2;
+  PERSONAL_BRANDING_DATA.recurringSeries.forEach((series) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.8);
+    doc.setTextColor(17, 17, 17);
+    trackAndDrawText(`· ${series.name}:`, margin, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(39, 39, 42);
+    y = drawWrapped(series.detail, margin + 52, y, contentWidth - 52, 3.5);
+    y += 0.6;
+  });
+
+  y += 2.2;
+  doc.setFillColor(240, 237, 229);
+  doc.rect(margin, y, contentWidth, 36, 'F');
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(7.8);
+  doc.setTextColor(0, 70, 67);
+  trackAndDrawText('REX MEDIA PERSONAL BRANDING CONSULTANCY (INCLUDED WITHIN MONTHLY RETAINER)', margin + 4, y + 5);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.5);
+  doc.setTextColor(17, 17, 17);
+  const afterCons = drawWrapped(PERSONAL_BRANDING_DATA.consultancyPillars.join('  ·  '), margin + 4, y + 9.8, contentWidth - 8, 3.5);
+  drawWrapped(PERSONAL_BRANDING_DATA.scopeBoundaryNote, margin + 4, afterCons + 1, contentWidth - 8, 3.5);
+  y += 39.5;
+
+  doc.setFillColor(6, 41, 39);
+  doc.rect(margin, y, contentWidth, 25, 'F');
+  doc.setFont('times', 'bold');
+  doc.setFontSize(13);
+  doc.setTextColor(250, 248, 244);
+  trackAndDrawText(PERSONAL_BRANDING_DATA.closingBanner.primaryHeadline, margin + 4, y + 7);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.8);
+  doc.setTextColor(226, 236, 234);
+  const afterClosing = drawWrapped(PERSONAL_BRANDING_DATA.closingBanner.mantraOne, margin + 4, y + 12.8, contentWidth - 8, 3.6);
+  drawWrapped(PERSONAL_BRANDING_DATA.closingBanner.mantraTwo, margin + 4, afterClosing + 0.8, contentWidth - 8, 3.6);
+
+  // =========================================================================
+  // PAGE 10: CHAPTER 07 · ORGANIC PROOF FIRST ROADMAP & ACCOUNTABILITY
+  // =========================================================================
+  doc.addPage();
+  drawPageChrome('Chapter 07 · Organic Proof First Roadmap');
 
   y = 32;
   doc.setFont('courier', 'bold');
@@ -609,32 +829,32 @@ export function buildProposalPdfDocument(
   y += 7;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(16.5);
   doc.setTextColor(17, 17, 17);
-  y = drawWrapped(CHAPTER_07_DATA.title, margin, y, contentWidth, 6.8);
+  y = drawWrapped(CHAPTER_07_DATA.title, margin, y, contentWidth, 6.4);
   y += 3;
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(39, 39, 42);
-  y = drawWrapped(CHAPTER_07_DATA.subtitle, margin, y, contentWidth, 4.6);
-  y += 6;
+  y = drawWrapped(CHAPTER_07_DATA.subtitle, margin, y, contentWidth, 4.4);
+  y += 5;
 
   CHAPTER_07_DATA.phases.forEach((p) => {
     doc.setFillColor(240, 237, 229);
-    doc.rect(margin, y - 3, contentWidth, 34, 'F');
+    doc.rect(margin, y - 3, contentWidth, 35, 'F');
     doc.setFont('courier', 'bold');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.4);
     doc.setTextColor(0, 70, 67);
     trackAndDrawText(`${p.phase.toUpperCase()} · ${p.title.toUpperCase()}`, margin + 3, y + 2);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.2);
     doc.setTextColor(17, 17, 17);
-    let innerY = drawWrapped(p.summary, margin + 3, y + 7.5, contentWidth - 6, 4.2);
+    let innerY = drawWrapped(p.summary, margin + 3, y + 7, contentWidth - 6, 4.0);
     p.deliverables.slice(0, 3).forEach((d) => {
       trackAndDrawText(`· ${d}`, margin + 5, innerY + 1);
-      innerY += 4.3;
+      innerY += 4.2;
     });
     y += 38;
   });
@@ -643,165 +863,156 @@ export function buildProposalPdfDocument(
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('THREE PILLAR COMMERCIAL ACCOUNTABILITY (16 TRACKED METRICS)', margin, y);
-  y += 6;
+  trackAndDrawText('THREE PILLAR COMMERCIAL ACCOUNTABILITY', margin, y);
+  y += 5.5;
 
   CHAPTER_07_DATA.accountabilityPillars.forEach((pillar) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.2);
     doc.setTextColor(17, 17, 17);
     trackAndDrawText(`${pillar.index}. ${pillar.title}  (${pillar.metrics})`, margin, y);
-    y += 4.3;
+    y += 4.2;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.6);
+    doc.setFontSize(8.3);
     doc.setTextColor(39, 39, 42);
-    y = drawWrapped(pillar.detail, margin + 4, y, contentWidth - 4, 4.2);
-    y += 3;
+    y = drawWrapped(pillar.detail, margin + 4, y, contentWidth - 4, 4.0);
+    y += 2.5;
   });
 
   // =========================================================================
-  // PAGE 9: CHAPTER 08 · INVESTMENT, SINGLE COLUMN BREAKDOWN & ORDER GROWTH
+  // PAGE 11: CHAPTER 08 · INVESTMENT, 10 SERVICE ROWS & ORDER GROWTH
   // =========================================================================
   doc.addPage();
   drawPageChrome('Chapter 08 · Investment & Order Growth');
 
-  y = 32;
+  y = 30;
   doc.setFont('courier', 'bold');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(0, 70, 67);
   trackAndDrawText(CHAPTER_08_DATA.eyebrow.toUpperCase(), margin, y);
-  y += 7;
+  y += 6;
 
-  // Dark Teal Confirmed Retainer Banner
+  // Dark Teal Confirmed Retainer Banner (Monthly Only)
   doc.setFillColor(0, 70, 67);
-  doc.rect(margin, y, contentWidth, 26, 'F');
+  doc.rect(margin, y, contentWidth, 23, 'F');
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.2);
   doc.setTextColor(215, 230, 228);
-  trackAndDrawText('INTEGRATED SIX MONTH MONTHLY RETAINER  (AD SPEND SEPARATE)', margin + 5, y + 7);
+  trackAndDrawText('INTEGRATED MONTHLY AGENCY RETAINER  (AD SPEND SEPARATE)', margin + 5, y + 6.5);
   doc.setFont('times', 'bold');
-  doc.setFontSize(20);
+  doc.setFontSize(19);
   doc.setTextColor(250, 248, 244);
-  trackAndDrawText(`${CHAPTER_08_DATA.monthlyRetainerLabel} / month`, margin + 5, y + 17);
+  trackAndDrawText(`${CHAPTER_08_DATA.monthlyRetainerLabel} / month`, margin + 5, y + 15.5);
   doc.setFont('courier', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.4);
   trackAndDrawText(
-    `Six Month Retainer: ${CHAPTER_08_DATA.sixMonthRetainerLabel}`,
+    'Includes Personal Branding Consultancy & 20 Monthly Assets',
     pageWidth - margin - 5,
-    y + 17,
+    y + 15.5,
     { align: 'right' },
   );
-  y += 33;
+  y += 29;
 
-  // Mandatory Single-Column Vertical Deliverables Breakdown
+  // Mandatory Single-Column Vertical Deliverables Breakdown (10 rows)
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.3);
   doc.setTextColor(0, 70, 67);
   trackAndDrawText('MONTHLY SERVICE ALLOCATION (SINGLE INTEGRATED RETAINER)', margin, y);
-  y += 5;
+  y += 4.5;
 
   CHAPTER_08_DATA.deliverables.forEach((row, idx) => {
     doc.setFillColor(idx % 2 === 0 ? 240 : 255, idx % 2 === 0 ? 237 : 255, idx % 2 === 0 ? 229 : 255);
-    doc.rect(margin, y - 3.5, contentWidth, 10.5, 'F');
+    doc.rect(margin, y - 3, contentWidth, 9.2, 'F');
 
     doc.setFont('courier', 'bold');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8);
     doc.setTextColor(0, 70, 67);
     trackAndDrawText(row.code, margin + 2.5, y + 1);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(8.4);
     doc.setTextColor(17, 17, 17);
-    trackAndDrawText(row.service, margin + 11, y + 0.5);
+    trackAndDrawText(row.service, margin + 10, y + 0.5);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.8);
+    doc.setFontSize(7.2);
     doc.setTextColor(61, 90, 88);
-    trackAndDrawText(row.benefit, margin + 11, y + 4.8);
+    trackAndDrawText(row.benefit, margin + 10, y + 4.3);
 
     doc.setFont('courier', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(8.6);
     doc.setTextColor(17, 17, 17);
-    trackAndDrawText(row.priceLabel, pageWidth - margin - 2.5, y + 2, {
+    trackAndDrawText(row.priceLabel, pageWidth - margin - 2.5, y + 1.8, {
       align: 'right',
     });
 
-    y += 11.2;
+    y += 9.8;
   });
 
   // Total Row
   doc.setFillColor(0, 70, 67);
-  doc.rect(margin, y - 3, contentWidth, 9, 'F');
+  doc.rect(margin, y - 2.5, contentWidth, 8.2, 'F');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
+  doc.setFontSize(9);
   doc.setTextColor(250, 248, 244);
   trackAndDrawText('TOTAL MONTHLY REX MEDIA RETAINER', margin + 3, y + 2.8);
   doc.setFont('courier', 'bold');
   trackAndDrawText(CHAPTER_08_DATA.monthlyRetainerLabel, pageWidth - margin - 3, y + 2.8, {
     align: 'right',
   });
-  y += 14;
+  y += 12;
 
-  // Separate Advertising Budget & Total 6 Month Investment
+  // Separate Monthly Meta Advertising Budget (No Cumulative Totals)
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.2);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('SEPARATE META ADS BUDGET (MONTHS 3 TO 6) & SIX MONTH TOTAL', margin, y);
-  y += 5;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.6);
-  doc.setTextColor(17, 17, 17);
-  CHAPTER_08_DATA.adBudgetScenarios.forEach((tier) => {
-    trackAndDrawText(
-      `· ${tier.tier}: ${tier.monthlyAmount} (${tier.fourMonthTotal})`,
-      margin,
-      y,
-    );
-    y += 4.5;
-  });
-  y += 2;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
-  doc.setTextColor(0, 70, 67);
-  trackAndDrawText(
-    `Combined Six Month Investment (Agency + 4 Month Ad Budget): ${CHAPTER_08_DATA.combinedSixMonthLabel}`,
-    margin,
-    y,
-  );
-  y += 6;
+  trackAndDrawText('SEPARATE MONTHLY META ADS BUDGET (MONTHS 3 TO 6 · PAID DIRECTLY TO META)', margin, y);
+  y += 4.8;
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.2);
+  doc.setTextColor(17, 17, 17);
+  CHAPTER_08_DATA.adBudgetScenarios.forEach((tier) => {
+    trackAndDrawText(
+      `· ${tier.tier}: ${tier.monthlyAmount} (${tier.scopeLabel})`,
+      margin,
+      y,
+    );
+    y += 4.2;
+  });
+  y += 3;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.9);
   doc.setTextColor(61, 90, 88);
   y = drawWrapped(
-    'Website development is included initially within the retainer; subsequent months cover maintenance and optimization. Domain, hosting, paid third party subscriptions, and taxes remain excluded unless specifically agreed.',
+    'Personal branding consultancy, website development, 5 service landing pages, and WhatsApp Business API integration setup are included within the monthly retainer. Third party WhatsApp API platform/conversation fees, domain, hosting, and paid tools remain separate.',
     margin,
     y,
     contentWidth,
-    4.1,
+    3.9,
   );
 
   // Order Your Growth Interactive Links Box
-  y += 4;
+  y += 3;
   doc.setFillColor(240, 237, 229);
-  doc.rect(margin, y, contentWidth, 24, 'F');
+  doc.rect(margin, y, contentWidth, 21, 'F');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
+  doc.setFontSize(9.5);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('Approve & Launch CUT & CO. Six Month Growth', margin + 4, y + 7);
+  trackAndDrawText('Approve & Launch CUT & CO. Six Month Growth', margin + 4, y + 6);
 
   doc.setFont('courier', 'normal');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.2);
   doc.setTextColor(17, 17, 17);
-  trackAndDrawText(`Email: ${AGENCY_CONFIG.email}`, margin + 4, y + 13.5);
-  doc.link(margin + 4, y + 10, 65, 5, { url: `mailto:${AGENCY_CONFIG.email}` });
+  trackAndDrawText(`Email: ${AGENCY_CONFIG.email}`, margin + 4, y + 11.8);
+  doc.link(margin + 4, y + 8.5, 65, 5, { url: `mailto:${AGENCY_CONFIG.email}` });
 
-  trackAndDrawText(`WhatsApp & Call: ${AGENCY_CONFIG.phoneDisplay}`, margin + 74, y + 13.5);
-  doc.link(margin + 74, y + 10, 68, 5, { url: AGENCY_CONFIG.whatsappHref });
+  trackAndDrawText(`WhatsApp & Call: ${AGENCY_CONFIG.phoneDisplay}`, margin + 74, y + 11.8);
+  doc.link(margin + 74, y + 8.5, 68, 5, { url: AGENCY_CONFIG.whatsappHref });
 
-  trackAndDrawText(`Web: ${AGENCY_CONFIG.websiteLabel}  ·  ${AGENCY_CONFIG.instagramHandle}`, margin + 4, y + 19.5);
-  doc.link(margin + 4, y + 16, 90, 5, { url: AGENCY_CONFIG.websiteUrl });
+  trackAndDrawText(`Web: ${AGENCY_CONFIG.websiteLabel}  ·  ${AGENCY_CONFIG.instagramHandle}`, margin + 4, y + 17.5);
+  doc.link(margin + 4, y + 14.5, 90, 5, { url: AGENCY_CONFIG.websiteUrl });
 
   return {
     doc,

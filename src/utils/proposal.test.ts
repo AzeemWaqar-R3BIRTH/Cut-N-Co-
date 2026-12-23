@@ -15,6 +15,7 @@ import {
   CREATIVE_CAMPAIGNS,
   META_AD_CAMPAIGNS,
   PERFORMANCE_FUNNEL,
+  PERSONAL_BRANDING_DATA,
   REEL_IDEAS,
   STATIC_POST_IDEAS,
 } from '../data/proposalData';
@@ -68,10 +69,15 @@ test('intro bypasses automatically on ?autostart=1 or prefers-reduced-motion', (
 test('proposal structure, 5 rivals, exact contact info, CNAME, and Chapter 08 math', () => {
   assert.equal(CHAPTERS.length, 8);
   assert.equal(CHAPTER_03_DATA.competitors.length, 5);
-  assert.equal(STATIC_POST_IDEAS.length, 12);
+  assert.equal(STATIC_POST_IDEAS.length, 8);
   assert.equal(REEL_IDEAS.length, 12);
   assert.equal(CREATIVE_CAMPAIGNS.length, 7);
   assert.equal(META_AD_CAMPAIGNS.length, 8);
+  assert.equal(CHAPTER_08_DATA.deliverables.length, 10);
+  assert.equal(CHAPTER_05_DATA.landingPageCategories.length, 5);
+  assert.equal(CHAPTER_05_DATA.conversionJourneySteps.length, 6);
+  assert.ok(CHAPTER_05_DATA.seoKeywords.includes('Facial in Karachi'));
+  assert.equal(CHAPTER_05_DATA.seoKeywords.includes('Luxury Facial in Karachi'), false);
 
   assert.equal(AGENCY_CONFIG.email, 'contact@rexmedia.ae');
   assert.equal(AGENCY_CONFIG.phoneDisplay, '+923102908090');
@@ -86,9 +92,28 @@ test('proposal structure, 5 rivals, exact contact info, CNAME, and Chapter 08 ma
   );
   assert.equal(deliverablesSum, 275000);
   assert.equal(CHAPTER_08_DATA.monthlyRetainerPkr, 275000);
-  assert.equal(CHAPTER_08_DATA.sixMonthRetainerPkr, 1650000);
-  assert.equal(CHAPTER_08_DATA.combinedSixMonthMinPkr, 1850000);
-  assert.equal(CHAPTER_08_DATA.combinedSixMonthMaxPkr, 2250000);
+  assert.equal(PERSONAL_BRANDING_DATA.recurringSeries.length, 7);
+  assert.equal(PERSONAL_BRANDING_DATA.consultancyPillars.length, 10);
+
+  const allProposalJson = JSON.stringify({
+    CHAPTER_01_DATA,
+    CHAPTER_02_DATA,
+    CHAPTER_03_DATA,
+    CHAPTER_05_DATA,
+    PERSONAL_BRANDING_DATA,
+    CHAPTER_07_DATA,
+    CHAPTER_08_DATA,
+    STATIC_POST_IDEAS,
+    REEL_IDEAS,
+    ORBITAL_SERVICE_NODES,
+  });
+  assert.equal(/12\s+static|24\s+monthly|twenty\s+four\s+monthly|luxury\s+facial/i.test(allProposalJson), false);
+  assert.equal(/1,650,000|1650000|1,850,000|1850000|2,250,000|2250000|200,000|400,000|600,000/.test(allProposalJson), false);
+  assert.ok(allProposalJson.includes('WhatsApp Business API'));
+  assert.ok(allProposalJson.includes("Sajid's Salon"));
+  assert.ok(allProposalJson.includes('Build Organic Proof'));
+  assert.ok(allProposalJson.includes('People Trust People Before They Trust Brands.'));
+  assert.ok(allProposalJson.includes('People Connect With People Before They Connect With Businesses.'));
 
   const cnamePath = path.resolve(process.cwd(), 'public/CNAME');
   const cname = fs.readFileSync(cnamePath, 'utf8').trim();
@@ -104,6 +129,7 @@ test('strict zero-hyphen and zero-dash enforcement across all proposal data and 
     CHAPTER_02_DATA,
     CHAPTER_03_DATA,
     CHAPTER_05_DATA,
+    PERSONAL_BRANDING_DATA,
     CHAPTER_07_DATA,
     CHAPTER_08_DATA,
     STATIC_POST_IDEAS,
@@ -122,6 +148,7 @@ test('strict zero-hyphen and zero-dash enforcement across all proposal data and 
     CHAPTER_02_DATA,
     CHAPTER_03_DATA,
     CHAPTER_05_DATA,
+    PERSONAL_BRANDING_DATA,
     CHAPTER_07_DATA,
     STATIC_POST_IDEAS,
     REEL_IDEAS,
@@ -206,16 +233,22 @@ test('synchronous PDF output builds cleanly with embedded logo, exact copy, and 
     .toString('base64')}`;
 
   const result = buildProposalPdfDocument(lightB64, darkB64);
-  assert.equal(result.pageCount, 9);
+  assert.equal(result.pageCount, 11);
   assert.equal(result.logoEmbedded, true);
 
   const joined = result.allTextLines.join(' ');
   assert.ok(joined.includes('PKR 275,000'));
-  assert.ok(joined.includes('PKR 1,650,000'));
+  assert.equal(/1,650,000|1,850,000|2,250,000|200,000|400,000|600,000/.test(joined), false);
   assert.ok(joined.includes('+923102908090'));
   assert.ok(joined.includes('contact@rexmedia.ae'));
   assert.ok(joined.includes('JAS Tower'));
-  assert.equal(joined.includes('fiftyseven'), false);
+  assert.ok(joined.includes('WhatsApp Business API'));
+  assert.ok(joined.includes("Sajid's Salon"));
+  assert.ok(joined.includes('Facial in Karachi'));
+  assert.ok(joined.includes('People Trust People Before They Trust Brands.'));
+  assert.ok(joined.includes('People Connect With People Before They Connect With Businesses.'));
+  assert.ok(joined.includes('12 Professionally Produced Reels + 8 Static / Art Posts'));
+  assert.equal(/12\s+static|24\s+monthly|luxury\s+facial|fiftyseven/i.test(joined), false);
 
   const dashViolations = verifyPdfTextZeroDashes(result.allTextLines);
   assert.deepEqual(dashViolations, []);
