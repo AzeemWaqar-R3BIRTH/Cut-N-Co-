@@ -23,12 +23,6 @@ interface DustMote {
   alpha: number;
 }
 
-const STUDIO_PILLARS = [
-  { code: '01', label: 'MEN GROOMING', tone: [261.63, 329.63, 392.0] },
-  { code: '02', label: 'WOMEN STYLING', tone: [293.66, 369.99, 440.0] },
-  { code: '03', label: 'LUXURY FACIALS', tone: [329.63, 415.3, 493.88] },
-];
-
 const DUST_MOTES: DustMote[] = Array.from({ length: 28 }, (_, idx) => ({
   orbitRadius: 0.25 + ((idx * 17) % 19) * 0.055,
   baseAngle: (idx / 28) * Math.PI * 2,
@@ -46,10 +40,8 @@ export function IntroPortal2D({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const diveStartMsRef = useRef<number | null>(null);
   const pointerRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
-  const activePillarRef = useRef(0);
   const completedRef = useRef(false);
   const [diving, setDiving] = useState(false);
-  const [activePillarIdx, setActivePillarIdx] = useState(0);
 
   const finishIntro = useCallback(() => {
     if (completedRef.current) return;
@@ -67,10 +59,6 @@ export function IntroPortal2D({
     diveStartMsRef.current = performance.now();
     setDiving(true);
   }, [soundEnabled]);
-
-  useEffect(() => {
-    activePillarRef.current = activePillarIdx;
-  }, [activePillarIdx]);
 
   useEffect(() => {
     if (!active) return;
@@ -424,10 +412,9 @@ export function IntroPortal2D({
         ctx.textBaseline = 'middle';
         ctx.fillText('Cut & Co.', 0, -baseRadius * 0.02);
 
-        const activePillar = STUDIO_PILLARS[activePillarRef.current];
         ctx.fillStyle = '#004643';
-        ctx.font = `600 ${Math.round(baseRadius * 0.052)}px "JetBrains Mono", monospace`;
-        ctx.fillText(activePillar.label, 0, baseRadius * 0.12);
+        ctx.font = `600 ${Math.round(baseRadius * 0.05)}px "JetBrains Mono", monospace`;
+        ctx.fillText('UNISEX SALON', 0, baseRadius * 0.12);
 
         ctx.restore();
       }
@@ -556,44 +543,12 @@ export function IntroPortal2D({
         </div>
       </div>
 
-      {/* Bottom Interactive Atelier Pillar Selector + Launch CTA */}
+      {/* Bottom Atelier Launch Dock */}
       <div
-        className={`pointer-events-none fixed inset-x-0 bottom-4 z-10 flex flex-col items-center gap-2.5 px-3.5 transition-opacity duration-300 sm:bottom-7 sm:px-6 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-4 z-10 flex flex-col items-center px-3.5 transition-opacity duration-300 sm:bottom-7 sm:px-6 ${
           diving ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {/* Interactive Pillar Tactile Switcher */}
-        <div
-          role="group"
-          aria-label="Preview CUT & CO. studio pillars"
-          className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5"
-        >
-          {STUDIO_PILLARS.map((pillar, idx) => {
-            const isSelected = activePillarIdx === idx;
-            return (
-              <button
-                key={pillar.code}
-                type="button"
-                onClick={() => {
-                  setActivePillarIdx(idx);
-                  if (soundEnabled) {
-                    proposalAudio.unlockFromGesture();
-                    proposalAudio.playServiceChord(pillar.tone);
-                  }
-                }}
-                className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors sm:px-3 sm:py-1.5 sm:text-[11px] ${
-                  isSelected
-                    ? 'border-[#FAF8F4] bg-[#FAF8F4] font-semibold text-[#004643]'
-                    : 'border-[#FAF8F4]/25 bg-[#062927]/85 text-[#D7E6E4] hover:border-[#FAF8F4]/55'
-                }`}
-              >
-                {pillar.code} · {pillar.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Sleek Atelier Launch Dock */}
         <div className="pointer-events-auto flex w-full max-w-xl flex-col items-stretch justify-between gap-2.5 rounded-xl border border-[#FAF8F4]/20 bg-[#062927]/94 px-4 py-3 text-center shadow-xl sm:w-auto sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-3.5 sm:text-left">
           <div>
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#D7E6E4] uppercase sm:text-[11px]">
