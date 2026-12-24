@@ -265,7 +265,7 @@ export interface CompetitorProfile {
 
 export const CHAPTER_03_DATA = {
   eyebrow: 'Chapter 03 · Karachi Competitive Landscape & Benchmark',
-  title: "Five DHA Phase 8 Rivals Evaluated · Plus the Sajid's Salon Benchmark",
+  title: "Four DHA Phase 8 Rivals Evaluated Plus the Sajid's Salon Benchmark",
   subtitle:
     'Evaluated strictly from observable digital positioning and neighborhood footprint across DHA Phase 8. Follower counts and commercial revenues are never guessed or fabricated.',
   sajidsBenchmark: {
@@ -299,15 +299,6 @@ export const CHAPTER_03_DATA = {
       weaknesses: 'Focused strictly on male grooming, leaving women hair and unisex bookings underserved.',
       counterStrategy:
         'Launch our own custom website and landing pages while showcasing energetic relatable Reels across men, women, and facial services.',
-    },
-    {
-      name: 'Extans By Shahid',
-      area: 'Building 26C, 8th Street, Al Murtaza Commercial, DHA Phase 8',
-      positioning: 'High visibility men grooming and spa lounge frequented by media personalities.',
-      strengths: 'Owned domain, clear grooming and spa menu, and established celebrity trust.',
-      weaknesses: 'Heavy celebrity positioning can feel intimidating for everyday relatable neighborhood skin and hair care.',
-      counterStrategy:
-        'Win approachable trust with relatable salon humour, trending formats, behind the scenes team stories, and honest facial demonstrations.',
     },
     {
       name: 'SOHO Salon',
@@ -378,7 +369,7 @@ export const CHAPTER_05_DATA = {
       highlights: [
         'Instant welcome messages, service info menus, booking confirmations, and reminders',
         'Post appointment follow ups, promotional broadcasts, and reengagement flows',
-        'No unrealistic bulk spam promises; third party API and messaging charges stay separate',
+        'No unrealistic bulk spam promises and third party API and messaging charges stay separate',
       ],
     },
   ],

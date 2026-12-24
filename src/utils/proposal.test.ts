@@ -35,23 +35,53 @@ import {
   hasDisallowedDash,
 } from './textSanitizer';
 
-test('2D intro dive pose clamps bounds and opens shears, iris, and doors cleanly before plunge', () => {
+test('2D intro haircut transformation pose clamps bounds, executes 3 snips, trims hair, sweeps shimmer, and morphs into proposal', () => {
   const start = evaluateDivePose(-0.2);
   assert.equal(start.progress, 0);
-  assert.equal(start.doorOpenDeg, 0);
-  assert.equal(start.irisApertureOpen, 0);
-  assert.equal(start.shearSweepDeg, 0);
-  assert.equal(start.plungeProgress, 0);
+  assert.equal(start.hairTrimProgress, 0);
+  assert.equal(start.frontTrim, 0);
+  assert.equal(start.crownTrim, 0);
+  assert.equal(start.napeTrim, 0);
+  assert.equal(start.proposalMorphProgress, 0);
   assert.equal(start.completed, false);
 
-  const prePlunge = evaluateDivePose(0.56);
-  assert.ok(
-    prePlunge.doorOpenDeg > 90,
-    `Expected doorOpenDeg > 90 before plunge, got ${prePlunge.doorOpenDeg}`,
-  );
-  assert.equal(prePlunge.irisApertureOpen, 1);
-  assert.equal(prePlunge.shearSweepDeg, 68);
-  assert.equal(prePlunge.plungeProgress, 0);
+  // Snip 1 (front), Snip 2 (crown), Snip 3 (nape)
+  const snip1 = evaluateDivePose(0.265);
+  assert.ok(snip1.snipFlash > 0.3, `Expected front snipFlash > 0.3, got ${snip1.snipFlash}`);
+  assert.ok(snip1.frontTrim > 0.5 && snip1.crownTrim === 0);
+  assert.ok(snip1.shearOpenFactor < 0.5, `Expected shear blades closing at snip 1, got ${snip1.shearOpenFactor}`);
+
+  const snip2 = evaluateDivePose(0.405);
+  assert.ok(snip2.snipFlash > 0.3, `Expected crown snipFlash > 0.3, got ${snip2.snipFlash}`);
+  assert.ok(snip2.crownTrim > 0.5 && snip2.napeTrim === 0);
+  assert.ok(snip2.shearOpenFactor < 0.5);
+
+  const snip3 = evaluateDivePose(0.545);
+  assert.ok(snip3.snipFlash > 0.3, `Expected nape snipFlash > 0.3, got ${snip3.snipFlash}`);
+  assert.ok(snip3.napeTrim > 0.5);
+  assert.ok(snip3.shearOpenFactor < 0.5);
+
+  // Post-cut shimmer reveal with all sections trimmed and locks falling
+  const postCut = evaluateDivePose(0.64);
+  assert.equal(postCut.hairTrimProgress, 1);
+  assert.ok(postCut.frontFallProgress > 0.8 && postCut.crownFallProgress > 0.5 && postCut.napeFallProgress > 0.2);
+  assert.ok(postCut.shimmerProgress > 0 && postCut.shimmerProgress < 1);
+  assert.equal(postCut.proposalMorphProgress, 0);
+
+  // Morph into 8 cascading proposal sheets + architectural zoom
+  const morph = evaluateDivePose(0.84);
+  assert.ok(morph.proposalMorphProgress > 0.4, `Expected morph > 0.4, got ${morph.proposalMorphProgress}`);
+  assert.ok(morph.zoomScale > 1.1, `Expected zoomScale > 1.1, got ${morph.zoomScale}`);
+
+  // Full sweep NaN guard across timeline
+  for (let i = 0; i <= 100; i += 1) {
+    const p = evaluateDivePose(i / 100);
+    for (const [k, v] of Object.entries(p)) {
+      if (typeof v === 'number') {
+        assert.ok(Number.isFinite(v), `Non-finite pose value for ${k} at t=${i / 100}: ${v}`);
+      }
+    }
+  }
 
   const end = evaluateDivePose(1.3);
   assert.equal(end.progress, 1);
@@ -66,9 +96,13 @@ test('intro bypasses automatically on ?autostart=1 or prefers-reduced-motion', (
   assert.equal(shouldBypassIntro('', false), false);
 });
 
-test('proposal structure, 5 rivals, exact contact info, CNAME, and Chapter 08 math', () => {
+test('proposal structure, 4 rivals, exact contact info, CNAME, and Chapter 08 math', () => {
   assert.equal(CHAPTERS.length, 8);
-  assert.equal(CHAPTER_03_DATA.competitors.length, 5);
+  assert.equal(CHAPTER_03_DATA.competitors.length, 4);
+  assert.equal(
+    CHAPTER_03_DATA.competitors.some((c) => /extans|shahid/i.test(c.name)),
+    false,
+  );
   assert.equal(STATIC_POST_IDEAS.length, 8);
   assert.equal(REEL_IDEAS.length, 12);
   assert.equal(CREATIVE_CAMPAIGNS.length, 7);
@@ -248,7 +282,7 @@ test('synchronous PDF output builds cleanly with embedded logo, exact copy, and 
   assert.ok(joined.includes('People Trust People Before They Trust Brands.'));
   assert.ok(joined.includes('People Connect With People Before They Connect With Businesses.'));
   assert.ok(joined.includes('12 Professionally Produced Reels + 8 Static / Art Posts'));
-  assert.equal(/12\s+static|24\s+monthly|luxury\s+facial|fiftyseven/i.test(joined), false);
+  assert.equal(/12\s+static|24\s+monthly|luxury\s+facial|fiftyseven|extans|shahid/i.test(joined), false);
 
   const dashViolations = verifyPdfTextZeroDashes(result.allTextLines);
   assert.deepEqual(dashViolations, []);

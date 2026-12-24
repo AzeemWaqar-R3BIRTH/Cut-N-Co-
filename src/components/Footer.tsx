@@ -21,7 +21,7 @@ export function Footer({ onReplayEntrance, onDownloadPdf }: FooterProps) {
               className="h-10 w-auto object-contain"
             />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#D7E6E4]">
-              Commercial growth, studio content production, search visibility, and performance marketing prepared exclusively for {CLIENT_CONFIG.brandName}.
+              Commercial growth, studio content production, search visibility, and performance marketing prepared exclusively for {CLIENT_CONFIG.brandName}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button

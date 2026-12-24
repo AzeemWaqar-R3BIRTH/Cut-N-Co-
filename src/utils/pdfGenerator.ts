@@ -636,7 +636,7 @@ export function buildProposalPdfDocument(
   doc.setFontSize(8);
   doc.setTextColor(215, 230, 228);
   drawWrapped(
-    'Operates strictly via approved WhatsApp Business API respecting customer consent and Meta policies. No bulk spam promises; third party API and messaging charges stay separate.',
+    'Operates strictly via approved WhatsApp Business API respecting customer consent and Meta policies. No bulk spam promises and third party API and messaging charges stay separate.',
     margin + 5,
     wy + 3,
     contentWidth - 10,

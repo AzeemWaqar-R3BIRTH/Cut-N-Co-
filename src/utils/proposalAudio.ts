@@ -107,6 +107,39 @@ class ProposalAudioEngine {
     this.triggerVoice(130.81, now + 0.1, 1.9, 0.07, 'sine');
   }
 
+  public playSnipCue(pitchScale = 1): void {
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.filter) return;
+
+    const now = ctx.currentTime;
+    // Crisp high-register metallic scissor blade kiss
+    this.triggerVoice(2150 * pitchScale, now, 0.065, 0.028, 'triangle');
+    this.triggerVoice(3480 * pitchScale, now + 0.008, 0.048, 0.018, 'sine');
+
+    // Short filtered air/shear whisper burst
+    const sampleCount = Math.floor(ctx.sampleRate * 0.045);
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 4600 * pitchScale;
+    bp.Q.value = 3.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.055, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    noise.connect(bp);
+    bp.connect(g);
+    g.connect(this.filter);
+    noise.start(now);
+    noise.stop(now + 0.05);
+  }
+
   public playServiceChord(frequencies: number[]): void {
     if (!this.enabled) return;
     const ctx = this.ensureContext();
