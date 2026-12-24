@@ -120,12 +120,13 @@ test('proposal structure, 4 rivals, exact contact info, CNAME, and Chapter 08 ma
   assert.equal(AGENCY_CONFIG.instagramHandle, '@rexmedia.ae');
   assert.equal(CLIENT_CONFIG.instagramHandle, '@cutandcopk');
 
-  const deliverablesSum = CHAPTER_08_DATA.deliverables.reduce(
-    (sum, item) => sum + item.monthlyPricePkr,
-    0,
-  );
-  assert.equal(deliverablesSum, 275000);
   assert.equal(CHAPTER_08_DATA.monthlyRetainerPkr, 275000);
+  assert.equal(
+    /PKR\s*(10,000|20,000|25,000|40,000|60,000)|monthlyPricePkr|priceLabel/i.test(
+      JSON.stringify(CHAPTER_08_DATA.deliverables),
+    ),
+    false,
+  );
   assert.equal(PERSONAL_BRANDING_DATA.recurringSeries.length, 7);
   assert.equal(PERSONAL_BRANDING_DATA.consultancyPillars.length, 10);
 
@@ -273,6 +274,7 @@ test('synchronous PDF output builds cleanly with embedded logo, exact copy, and 
   const joined = result.allTextLines.join(' ');
   assert.ok(joined.includes('PKR 275,000'));
   assert.equal(/1,650,000|1,850,000|2,250,000|200,000|400,000|600,000/.test(joined), false);
+  assert.equal(/PKR\s*(10,000|20,000|25,000|40,000|60,000)/.test(joined), false);
   assert.ok(joined.includes('+923102908090'));
   assert.ok(joined.includes('contact@rexmedia.ae'));
   assert.ok(joined.includes('JAS Tower'));

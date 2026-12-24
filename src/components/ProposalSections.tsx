@@ -1220,7 +1220,7 @@ export function ProposalSections({
           <div className="mt-8 overflow-hidden rounded-xl border border-[#004643]/18 bg-[#FFFFFF] sm:mt-10">
             <div className="border-b border-[#004643]/15 bg-[#F0EDE5] px-4 py-3.5 sm:px-6 sm:py-4">
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#004643] uppercase sm:text-xs sm:tracking-[0.14em]">
-                Integrated Monthly Service Allocation (One Unified Package)
+                Included Monthly Services (One Unified Package)
               </p>
             </div>
 
@@ -1228,28 +1228,20 @@ export function ProposalSections({
               {CHAPTER_08_DATA.deliverables.map((item) => (
                 <div
                   key={item.code}
-                  className="px-4 py-4 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+                  className="px-4 py-4 sm:px-6"
                 >
-                  <div className="flex items-start justify-between gap-3 sm:flex-1 sm:justify-start sm:gap-4">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     <span className="mt-0.5 font-mono text-xs font-semibold text-[#004643] tabular-nums">
                       {item.code}
                     </span>
                     <div className="flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-display text-sm font-semibold text-[#111111] sm:text-base">
-                          {item.service}
-                        </h3>
-                        <span className="font-mono text-xs font-semibold whitespace-nowrap text-[#004643] tabular-nums sm:hidden">
-                          {item.priceLabel}
-                        </span>
-                      </div>
+                      <h3 className="font-display text-sm font-semibold text-[#111111] sm:text-base">
+                        {item.service}
+                      </h3>
                       <p className="mt-1 text-xs leading-relaxed text-[#27272A] sm:mt-0.5 sm:text-sm">
                         {item.benefit}
                       </p>
                     </div>
-                  </div>
-                  <div className="hidden font-mono text-sm font-semibold whitespace-nowrap text-[#111111] tabular-nums sm:block sm:text-right">
-                    {item.priceLabel}
                   </div>
                 </div>
               ))}

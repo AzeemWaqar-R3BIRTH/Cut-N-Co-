@@ -917,7 +917,7 @@ export function buildProposalPdfDocument(
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.3);
   doc.setTextColor(0, 70, 67);
-  trackAndDrawText('MONTHLY SERVICE ALLOCATION (SINGLE INTEGRATED RETAINER)', margin, y);
+  trackAndDrawText('INCLUDED MONTHLY SERVICES (SINGLE INTEGRATED RETAINER)', margin, y);
   y += 4.5;
 
   CHAPTER_08_DATA.deliverables.forEach((row, idx) => {
@@ -938,13 +938,6 @@ export function buildProposalPdfDocument(
     doc.setFontSize(7.2);
     doc.setTextColor(61, 90, 88);
     trackAndDrawText(row.benefit, margin + 10, y + 4.3);
-
-    doc.setFont('courier', 'bold');
-    doc.setFontSize(8.6);
-    doc.setTextColor(17, 17, 17);
-    trackAndDrawText(row.priceLabel, pageWidth - margin - 2.5, y + 1.8, {
-      align: 'right',
-    });
 
     y += 9.8;
   });

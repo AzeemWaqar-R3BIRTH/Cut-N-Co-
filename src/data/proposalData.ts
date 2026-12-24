@@ -964,8 +964,6 @@ export interface RetainerLineItem {
   code: string;
   service: string;
   benefit: string;
-  monthlyPricePkr: number;
-  priceLabel: string;
 }
 
 export const CHAPTER_08_DATA = {
@@ -985,80 +983,60 @@ export const CHAPTER_08_DATA = {
       service: 'Content Strategy, Hook Planning & Personal Branding Consultancy',
       benefit:
         'Scroll stopping editorial calendar plus founder positioning, achievement storytelling, scripting, and on camera guidance within agreed deliverables.',
-      monthlyPricePkr: 20000,
-      priceLabel: 'PKR 20,000',
     },
     {
       code: '02',
       service: '8 Static / Art Posts Monthly',
       benefit:
         'Eight high craft graphics covering education, human spotlights, FAQs, social proof, and structured bundles.',
-      monthlyPricePkr: 20000,
-      priceLabel: 'PKR 20,000',
     },
     {
       code: '03',
       service: '12 Professionally Produced Reels Monthly',
       benefit:
         'Twelve hook led vertical Reels combining transformations, founder insights, staff personalities, trends, memes, and guest reactions.',
-      monthlyPricePkr: 60000,
-      priceLabel: 'PKR 60,000',
     },
     {
       code: '04',
       service: 'Studio Photography & Video Direction',
       benefit:
         'On site JAS Tower production replacing casual phone footage with directed lighting, audio, and framing.',
-      monthlyPricePkr: 40000,
-      priceLabel: 'PKR 40,000',
     },
     {
       code: '05',
       service: 'Social Media Management and SMO',
       benefit:
         'Bio funnel optimization, Highlights rebuild, cohesive Reel covers, posting cadence, and active community care.',
-      monthlyPricePkr: 20000,
-      priceLabel: 'PKR 20,000',
     },
     {
       code: '06',
       service: 'Performance Marketing & Paid Scaling (M3 to M6)',
       benefit:
         'Months 3 to 6 Meta ad testing, local audience targeting, landing page traffic, and retargeting amplification.',
-      monthlyPricePkr: 25000,
-      priceLabel: 'PKR 25,000',
     },
     {
       code: '07',
       service: 'Local SEO and GEO Optimization',
       benefit:
         'Search authority targeting unisex salon, Men Haircut, Women Hair Salon, Facial in Karachi, and Google Maps.',
-      monthlyPricePkr: 20000,
-      priceLabel: 'PKR 20,000',
     },
     {
       code: '08',
       service: 'Official Website, 5 Landing Pages & Ongoing Care',
       benefit:
         'New website build with 5 dedicated service landing pages and conversion funnels plus monthly security maintenance.',
-      monthlyPricePkr: 40000,
-      priceLabel: 'PKR 40,000',
     },
     {
       code: '09',
       service: 'WhatsApp Business API Integration & Workflows',
       benefit:
         'Approved API setup for instant replies, booking confirmations, reminders, follow ups, and opt in retention.',
-      monthlyPricePkr: 10000,
-      priceLabel: 'PKR 10,000',
     },
     {
       code: '10',
       service: 'Analytics and Commercial Attribution Reporting',
       benefit:
         'Monthly scorecard tying hook retention, landing page traffic, WhatsApp leads, and paid efficiency to outcomes.',
-      monthlyPricePkr: 20000,
-      priceLabel: 'PKR 20,000',
     },
   ] as RetainerLineItem[],
   adBudgetScenarios: [
